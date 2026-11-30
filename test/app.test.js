@@ -1,11 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { add, getMessage } from "../src/app.js";
+import { add, getStatusMessage } from "../src/app.js";
 
-test("اختبار الجمع", () => {
+test("adds two numbers", () => {
   assert.equal(add(2, 3), 5);
+  assert.equal(add(10, 15), 25);
 });
 
-test("اختبار الرسالة", () => {
-  assert.ok(getMessage().length > 0);
+test("returns status message", () => {
+  const message = getStatusMessage();
+  assert.ok(message.length > 0);
 });
